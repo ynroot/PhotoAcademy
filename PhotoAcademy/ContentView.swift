@@ -6,56 +6,87 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    @StateObject private var viewModel = PhotoViewModel()
+    
+    private var categories: [String] {
+        let set = Set(viewModel.photos.map { $0.category })
+        return Array(set).sorted()
+    }
+    
+    private var columns: [GridItem] {
+        [GridItem(.flexible()), GridItem(.flexible())]
+    }
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 20) {
+                    ForEach(categories, id: \.self) { category in
+                        let filteredPhotos = viewModel.photos.filter { $0.category == category }
+                        if let photo = filteredPhotos.first {
+                            NavigationLink(destination: CategoryDetailView(category: category, photos: filteredPhotos)) {
+                                ZStack(alignment: .bottomLeading) {
+                                    Image(photo.categoryImage)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 160, height: 160)
+                                        .clipped()
+
+
+                                    // Gradient overlay for readability
+                                    LinearGradient(
+                                        colors: [Color.black.opacity(0.0), Color.black.opacity(0.55)],
+                                        startPoint: .center,
+                                        endPoint: .bottom
+                                    )
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                                    Text(category)
+                                        .font(.headline.weight(.semibold))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 12)
+                                        .padding(.bottom, 12)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 160)
+                                .background(Color(.secondarySystemBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .contentShape(Rectangle())
+                            }
+                        }
                     }
                 }
-                .onDelete(perform: deleteItems)
+                .padding()
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
+            .navigationTitle("PhotoAcademy")
         }
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }
+
+// Extension for cornerRadius on specific corners
+extension View {
+    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
+        clipShape( RoundedCorner(radius: radius, corners: corners) )
+    }
+}
+
+struct RoundedCorner: Shape {
+    var radius: CGFloat = .infinity
+    var corners: UIRectCorner = .allCorners
+    
+    func path(in rect: CGRect) -> Path {
+        let path = UIBezierPath(
+            roundedRect: rect,
+            byRoundingCorners: corners,
+            cornerRadii: CGSize(width: radius, height: radius)
+        )
+        return Path(path.cgPath)
+    }
+}
+

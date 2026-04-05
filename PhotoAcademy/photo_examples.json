@@ -1,0 +1,103 @@
+[
+  {
+    "id": "A1F3C2B1-9D44-4A0A-8E11-1C2F3A4B5C6D",
+    "title": "Portrait in Window Light",
+    "imageName": "portrait_window_light",
+    "aperture": "f/2.8",
+    "shutterSpeed": "1/160",
+    "iso": "400",
+    "focalLength": "50mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 50mm f/1.8",
+    "description": "Soft portrait using natural window light. The subject is positioned at 45° to the window to create gentle shadows and depth.",
+    "tips": [
+      "Ask the subject to turn slightly toward the light source.",
+      "Use a wide aperture to blur the background.",
+      "Increase ISO slightly if the room is dark."
+    ],
+    "category": "Portrait",
+    "categoryImage": "category_portrait",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "B2E4D3C2-7A55-4F11-9C22-2D3E4F5A6B7C",
+    "title": "Street at Night",
+    "imageName": "street_night",
+    "aperture": "f/1.8",
+    "shutterSpeed": "1/60",
+    "iso": "3200",
+    "focalLength": "35mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 35mm f/1.8",
+    "description": "Handheld night street shot using available light from shop signs and lamps. The fast aperture helps keep the ISO manageable.",
+    "tips": [
+      "Lean against a wall to stabilize the camera.",
+      "Shoot near bright signs to illuminate your subject.",
+      "Use a fast lens to avoid motion blur."
+    ],
+    "category": "Low Light",
+    "categoryImage": "category_low_light",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "C3D5E4F3-6B66-4A22-8D33-3E4F5A6B7C8D",
+    "title": "Sunset Landscape",
+    "imageName": "landscape_sunset",
+    "aperture": "f/8",
+    "shutterSpeed": "1/125",
+    "iso": "200",
+    "focalLength": "24mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 24-105mm f/4",
+    "description": "Wide landscape shot during golden hour. Balanced exposure with rich colors and deep shadows.",
+    "tips": [
+      "Shoot slightly underexposed to preserve sky details.",
+      "Use f/8–f/11 for maximum sharpness.",
+      "Keep the horizon straight using grid lines."
+    ],
+    "category": "Landscape",
+    "categoryImage": "category_landscape",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "D4E6F5A4-5C77-4B33-9E44-4F5A6B7C8D9E",
+    "title": "Macro Flower Close-Up",
+    "imageName": "macro_flower",
+    "aperture": "f/4",
+    "shutterSpeed": "1/250",
+    "iso": "200",
+    "focalLength": "105mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 100mm f/2.8 Macro",
+    "description": "Close-up macro shot capturing fine details of a flower petal. Shallow depth of field isolates the subject.",
+    "tips": [
+      "Use manual focus for precision.",
+      "Shoot on a non-windy day to avoid motion blur.",
+      "Move your body instead of the focus ring for micro adjustments."
+    ],
+    "category": "Macro",
+    "categoryImage": "category_macro",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "E5F7A6B5-4D88-4C44-8F55-5A6B7C8D9E0F",
+    "title": "Fast Action Sports",
+    "imageName": "sports_action",
+    "aperture": "f/2.8",
+    "shutterSpeed": "1/1000",
+    "iso": "800",
+    "focalLength": "105mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 70-200mm f/2.8",
+    "description": "High-speed sports shot freezing motion during a jump. Fast shutter speed ensures crisp action.",
+    "tips": [
+      "Use AI Servo/Continuous AF mode.",
+      "Keep shutter speed above 1/1000 for fast movement.",
+      "Track the subject smoothly to maintain focus."
+    ],
+    "category": "Sports",
+    "categoryImage": "category_sports",
+    "difficulty": "Advanced"
+  }
+]
+

@@ -11,9 +11,8 @@ import SwiftData
 @main
 struct PhotoAcademyApp: App {
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
+        let schema = Schema([])
+
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {
@@ -30,3 +29,4 @@ struct PhotoAcademyApp: App {
         .modelContainer(sharedModelContainer)
     }
 }
+
