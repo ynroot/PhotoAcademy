@@ -14,24 +14,23 @@ struct CategoryDetailView: View {
                         ZStack(alignment: .bottom) {
                             Image(photo.imageName)
                                 .resizable()
-                                .aspectRatio(1, contentMode: .fill)
-                                .frame(height: 120)
+                                .scaledToFill()
+                                .frame(width: 180, height: 180)
                                 .clipped()
                                 .cornerRadius(16)
+                            
                             Text(photo.title)
-                                .font(.body).bold()
+                                .font(.headline.weight(.bold))
                                 .foregroundColor(.white)
-                                .shadow(radius: 4)
-                                .padding(.bottom, 8)
-                                .frame(maxWidth: .infinity)
-                                .background(
-                                    Rectangle()
-                                        .fill(Color.black.opacity(0.3))
-                                        .frame(height: 32)
-                                        .cornerRadius(16, corners: [.bottomLeft, .bottomRight])
-                                        .padding(.bottom, -8)
-                                )
+                                .padding(.horizontal, 12)
+                                .padding(.bottom, 16)
+                                //.frame(maxWidth: .infinity, alignment: .center)
                         }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 160)
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentShape(Rectangle())
                     }
                 }
             }

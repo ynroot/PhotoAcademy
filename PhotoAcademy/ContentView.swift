@@ -31,29 +31,34 @@ struct ContentView: View {
                                     Image(photo.categoryImage)
                                         .resizable()
                                         .scaledToFill()
-                                        .frame(width: 160, height: 160)
+                                        .frame(width: 180, height: 180)
                                         .clipped()
 
 
                                     // Gradient overlay for readability
+                                   /**
                                     LinearGradient(
                                         colors: [Color.black.opacity(0.0), Color.black.opacity(0.55)],
                                         startPoint: .center,
                                         endPoint: .bottom
                                     )
                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    **/
+                                   
 
                                     Text(category)
                                         .font(.headline.weight(.semibold))
                                         .foregroundColor(.white)
                                         .padding(.horizontal, 12)
-                                        .padding(.bottom, 12)
+                                        .padding(.bottom, 16)
                                 }
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 160)
                                 .background(Color(.secondarySystemBackground))
                                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                                 .contentShape(Rectangle())
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                
                             }
                         }
                     }
