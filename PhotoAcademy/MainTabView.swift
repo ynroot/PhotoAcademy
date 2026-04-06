@@ -12,18 +12,22 @@ struct MainTabView: View {
         TabView {
             ContentView()
                 .tabItem {
-                    Label("Home", systemImage: "house")
+                    Label("Categories", systemImage: "tag.fill")
                 }
-            
+			TipView()
+				.tabItem {
+					Label("Tips", systemImage: "questionmark.circle")
+				}
             FavoritesView()
                 .tabItem {
                     Label("Favorites", systemImage: "heart")
                 }
+			CameraListView()
+				.tabItem {
+					Label("My Camera", systemImage: "camera")
+				}
             
-            CameraView(camera: CameraModel.example)
-                .tabItem {
-                    Label("My Camera", systemImage: "camera")
-                }            
+            
         }
     }
 }

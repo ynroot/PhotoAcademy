@@ -6,7 +6,7 @@ import SwiftUI
 class CameraModel {
 	@Attribute(.unique) var id: UUID
 	var name: String
-	var imageData: Data?        // ← NEW
+	var imageData: Data?
 	var sensor: String
 	var megapixels: String
 	var mount: String
@@ -54,6 +54,6 @@ extension CameraModel {
 		shutterSpeedRange: "30s – 1/8000s",
 		videoSpecs: "4K UHD at 30fps",
 		weight: "660g",
-		description_note: "The Canon EOS R is a versatile full-frame mirrorless camera offering excellent image quality, strong autofocus performance, and compatibility with the RF lens system."
+		description_note: "A versatile full-frame mirrorless camera offering excellent image quality and strong autofocus."
 	)
 }

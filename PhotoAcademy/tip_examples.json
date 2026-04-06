@@ -1,0 +1,240 @@
+[
+	{
+		"id": 1,
+		"title": "Work with Your Composition",
+		"key_points": [
+			"Avoid autopilot; put thought into every shot.",
+			"Don't cut off important parts of the subject.",
+			"Keep horizons level and eliminate distractions.",
+			"Experiment with alternative compositions if the first doesn't work."
+		],
+		"description": "To take engaging photos, you need to be engaged with what you’re doing. Don’t just fly by on autopilot. Instead, put thought into your composition and try to make your photos as good as possible. That starts with knowing the basics of how to compose good photos. Don’t cut off important parts of your subject with the edge of your frame. Keep your horizons level, and try to eliminate any distractions in your photo by adjusting your composition. See if your photo has a sense of balance and simplicity. If the photo doesn’t look good on your first try, keep experimenting until you get it right. It is so easy to depress the shutter when something looks good and then stop, but if you consider a few alternative compositions, chances are one of them will be better than the first."
+	},
+	{
+		"id": 2,
+		"title": "Use the Camera You Already Have",
+		"key_points": [
+			"Camera gear is less important than creative skills.",
+			"Most modern entry-level cameras are excellent.",
+			"Focus on learning settings rather than collecting equipment."
+		],
+		"description": "Camera gear is not all that important. There are countless cameras, lenses, and other accessories on the market today. We spend a lot of time reviewing them at Photography Life, and it’s true that some are better than others (or better suited for a given job). But once you’ve tested enough of them, the real takeaway is that pretty much everything today is excellent. The differences are almost always minor, especially at a given price. So, use the camera you already have, and don’t look back. In almost every way, today’s entry-level mirrorless cameras are better than the top-of-the-line film SLRs or even the DSLRs of ten years ago. Much more important are your creative skills and knowledge of camera settings. Focus your effort on those, not on collecting camera equipment."
+	},
+	{
+		"id": 3,
+		"title": "Learn Which Settings Matter",
+		"key_points": [
+			"Practice with modes other than 'Auto'.",
+			"Master the 'Exposure Triangle': Aperture, Shutter Speed, and ISO.",
+			"Use Single-servo AF for stationary subjects and Continuous-servo AF for moving ones.",
+			"Shoot in RAW for better post-processing latitude."
+		],
+		"description": "There are a lot of camera settings, and it takes some practice to get them right, especially as a beginner. First, try practicing with camera modes other than full Auto. You won’t learn anything if your camera is making all the decisions for you. Aperture, shutter speed, and ISO are the three most important settings in all of photography. Aside from these, learn how to focus properly by practicing with the different autofocus modes. You’ll probably prefer single-servo autofocus (One-Shot AF) for stationary subjects, and continuous-servo autofocus (AI Servo) for moving subjects. Lastly, shoot in Raw if you want to edit your photos, or think there’s any chance you’ll edit them in the future. JPEGs look good out of camera, but the files have much less latitude for post-processing."
+	},
+	{
+		"id": 4,
+		"title": "Don’t Overexpose Highlights",
+		"key_points": [
+			"Detail cannot be recovered from pure white areas.",
+			"Lower ISO to its base value first to reduce brightness.",
+			"Use tools like histograms or zebras on mirrorless cameras."
+		],
+		"description": "When you are picking your camera settings, it is critical to avoid overexposing highlights in a photo. It’s simply impossible to recover any detail from white areas of a photo. To keep highlights intact, watch the camera screen for overexposure. If there is, lower your ISO to its base value (usually ISO 100). If it’s already there, use a faster shutter speed. As for aperture, make sure it isn’t set to an extreme value (like f/32 or f/45). If your camera is mirrorless and has a histogram or zebras, enable them to check your exposure more easily."
+	},
+	{
+		"id": 5,
+		"title": "Pay Attention to the Light",
+		"key_points": [
+			"Good light is the most important part of photography.",
+			"Balance light intensity between subject and background.",
+			"Avoid harsh shadows; move the subject or wait for better conditions."
+		],
+		"description": "Probably the single most important part of photography is light. Often, the goal is to balance the light’s intensity between your subject and background. Pay attention to the direction and softness of the light. If the light is too harsh, it could cause bad shadows, especially in portraits. If the light is coming from an unflattering angle, move the light source, the subject, or wait until the light is better. Also, if you’re taking handheld pictures, make sure there is enough light; if not, use a flash or move to a brighter area to avoid bland, discolored photos."
+	},
+	{
+		"id": 6,
+		"title": "Take Your Time",
+		"key_points": [
+			"Double-check settings before shooting.",
+			"Review photos in the field to fix problems immediately.",
+			"Ensure focus and composition are correct before moving on."
+		],
+		"description": "It’s easy to make mistakes if you aren’t careful. The best way around this is to slow down and take your time. Double-check your camera settings to ensure they match your current environment. Consider your composition, autofocus point, and lighting before shooting. Don’t listen to people who tell you to avoid reviewing photos in the field; you’ll almost always have downtime between shots. Figure out the problems with an image in the field rather than discovering them back at your computer."
+	},
+	{
+		"id": 7,
+		"title": "Move Your Feet",
+		"key_points": [
+			"Change height and angles frequently.",
+			"Moving changes the relative size and position of objects.",
+			"For wildlife, shoot at eye level for better engagement."
+		],
+		"description": "Don't get stuck in one place. Move your feet or your tripod as much as possible. Climb on things, change camera height, and walk around. Moving is the only way to change the relative sizes and positions of objects in your photo. For wildlife photography, pay very close attention to the angle and height of your shot. Animals usually look better when you are at eye level with them, which also helps provide background isolation."
+	},
+	{
+		"id": 8,
+		"title": "Know When to Use a Tripod",
+		"key_points": [
+			"Essential for stationary subjects (landscapes, architecture).",
+			"Required for macro photography to ensure sharp focus.",
+			"Eliminates stability issues in low light."
+		],
+		"description": "Tripods eliminate the problem of a lack of light by allowing multi-minute exposures. They improve the stability of your composition and help take sharper photos. If your subject is stationary—such as in landscape, architectural, or still life photography—you should almost always use a tripod. Macro photography also essentially requires a tripod because of the low light and long shutter speeds needed at high magnifications. While they might slow you down in event or travel photography, you are missing out on sharpness and stability whenever you leave it at home."
+	},
+	{
+		"id": 9,
+		"title": "Pay Attention to the Edges of Your Composition",
+		"key_points": [
+			"Give subjects 'breathing room' near the edges.",
+			"Distractions near edges draw the eye away from the main subject."
+		],
+		"description": "The edges of the frame have an exaggerated impact on the feel of your photo. Make sure your subject has enough breathing room so it isn't bunching up against the edge. Don't cut off important elements like mountain tops unless there's a good reason. Distractions draw more attention when they are close to the edge because they drag the viewer's attention away from the main subject."
+	},
+	{
+		"id": 10,
+		"title": "Know When to Use a Flash",
+		"key_points": [
+			"Use external flash bounced off ceilings for events.",
+			"Use 'fill flash' outdoors during the day to remove harsh shadows."
+		],
+		"description": "Flashes aren’t just for dark environments. An external flash tilted at the ceiling is great for events, but flashes are also useful outdoors during the day. Known as 'fill flash,' this technique allows you to fill in ugly shadows on your subject caused by harsh sunlight. A camera's built-in flash can often be more useful on a bright, sunny day than in the dark."
+	},
+	{
+		"id": 11,
+		"title": "Clean Your Camera Lens",
+		"key_points": [
+			"Smudges and grime cause permanent blurriness.",
+			"Use microfiber cloths and cleaning solutions regularly."
+		],
+		"description": "Walking around with a dirty, dusty, or smudged front element is the easiest way to get blurry photos. While tiny internal dust particles don't harm an image, grime and fingerprints on the exterior will. Use a microfiber cloth and lens cleaning solution at least once a week to maintain clarity."
+	},
+	{
+		"id": 12,
+		"title": "Don’t Use a Cheap Filter",
+		"key_points": [
+			"Low-quality clear filters cause blur and flare.",
+			"Only use filters from reputable brands like B+W."
+		],
+		"description": "Using a low-quality filter is a fast way to get blurry photos and wicked flare. Cheap glass often causes blurriness in the corners and turns bright areas into distracting artifacts. If you don't need a protective filter for harsh environments, consider not using one at all. If you must use one, ensure it is a high-quality brand like B+W."
+	},
+	{
+		"id": 13,
+		"title": "Learn Basic Post-Processing",
+		"key_points": [
+			"Processing enhances good photos; it doesn't fix bad ones.",
+			"Use non-destructive software like Lightroom or Capture One.",
+			"Be subtle with edits to avoid an over-processed look."
+		],
+		"description": "Post-processing can turn a good photo into something exceptional. Ensure your edits are non-destructive by using 'Save As' or software like Adobe Lightroom or Capture One Pro. Post-processing is about imparting mood and guiding the viewer's eye. Be subtle; you don't want your photos to look over-processed."
+	},
+	{
+		"id": 14,
+		"title": "Back Up Your Photos",
+		"key_points": [
+			"Follow the 3-2-1 rule: 3 copies, 2 media types, 1 off-site.",
+			"Assume all hard drives will eventually fail."
+		],
+		"description": "Never store photos on just a single hard drive; eventually, it will break. Follow the 3-2-1 rule: keep at least three copies of your photos, on two different media types (like an internal drive and a removable drive), with at least one backup stored off-site. Real-time online backups and multiple external drives are recommended to ensure your memories are safe."
+	},
+	{
+		"id": 15,
+		"title": "Get Organized",
+		"key_points": [
+			"Organize folders by year and month.",
+			"Use tagging/keywords to find specific subjects later."
+		],
+		"description": "Whether you are organized or messy, your photos must be easy to find. Create a logical folder structure (e.g., Year > Month). Use tagging/keywords in your software to label people, locations, or species. Good habits started early will prevent major issues once you have tens of thousands of images."
+	},
+	{
+		"id": 16,
+		"title": "Try Something New",
+		"key_points": [
+			"Experiment with macro, new lighting, or different styles.",
+			"New techniques often improve your primary photography style."
+		],
+		"description": "Experimentation keeps photography interesting. Try macro photography, new lighting techniques, or a different post-processing style. Drive to a new location or be spontaneous. You will often discover a new technique or preference that you can bring back to your regular photography style."
+	},
+	{
+		"id": 17,
+		"title": "Work with the Scene in Front of You",
+		"key_points": [
+			"Avoid preconceived ideas of how a scene 'should' look.",
+			"Embrace the current conditions (e.g., cloudless skies)."
+		],
+		"description": "Don't show up to a location with a preconceived idea of how it should look. If you expect a dramatic sunset and get a cloudless sky, don't be disappointed. Embrace the strengths of the scene as it actually is. Working with current conditions rather than fighting them leads to much better results."
+	},
+	{
+		"id": 18,
+		"title": "Meet Other Photographers",
+		"key_points": [
+			"Share tips and techniques; most photographers are helpful.",
+			"Use online forums or email to ask questions and stay inspired."
+		],
+		"description": "Meeting others is a great way to stay inspired and learn. Most photographers enjoy sharing tips and techniques. Ask questions on forums, email photographers you admire, and keep learning. There is always more to learn, no matter your skill level."
+	},
+	{
+		"id": 19,
+		"title": "Fix Your Weak Points",
+		"key_points": [
+			"Don't use workarounds (like Auto mode) for things you don't understand.",
+			"Spend time learning the specific skills you find difficult."
+		],
+		"description": "Don’t work around your weaknesses—fix them. If you don't understand settings, don't just revert to Auto mode. If flash or post-processing is hard, spend the necessary time to practice those specific skills. Analyzing what you don't understand and tackling it head-on is the best way to improve."
+	},
+	{
+		"id": 20,
+		"title": "Don’t Forget About Your Old Photos",
+		"key_points": [
+			"Analyze bad photos to understand why they failed.",
+			"Revisit archives; new software might fix old technical issues.",
+			"You may discover 'gem' you overlooked previously."
+		],
+		"description": "Don't just ignore old files after picking the winners. Reviewing 'bad' photos helps you identify recurring mistakes in focus, exposure, or composition. Furthermore, as software improves, you may be able to rescue old photos that had too much noise or technical issues. You might even find a 'gem' you overlooked the first time."
+	},
+	{
+		"id": 21,
+		"title": "Be More Selective",
+		"key_points": [
+			"Show fewer photos to ensure only the 'best of the best' are seen.",
+			"Selectivity forces a deeper understanding of composition."
+		],
+		"description": "When showing photos to others, show only the best of the best. If you planned to show ten, show five. Being selective forces you to focus on the strengths and weaknesses of every shot and makes your portfolio look stronger overall."
+	},
+	{
+		"id": 22,
+		"title": "Shoot a Lot and Experiment",
+		"key_points": [
+			"Quantity leads to quality over time.",
+			"Translate the images and emotions in your head into reality through practice."
+		],
+		"description": "Practice is essential. The more you experiment and shoot, the better your results will be. While the quote 'your first 10,000 photos are your worst' is overdramatic, it highlights the importance of volume. The end goal is being able to translate the image in your head and the emotions you feel into a photograph."
+	},
+	{
+		"id": 23,
+		"title": "Chase Beautiful Light",
+		"key_points": [
+			"Utilize 'Golden Hour' (sunrise/sunset) and 'Blue Hour'.",
+			"Avoid harsh midday sun when possible."
+		],
+		"description": "Avoid harsh, midday sun. Aim for 'Golden Hour' (the hour after sunrise or before sunset) for dramatic, orange light, or 'Blue Hour' for intriguing atmosphere. Midday light causes contrast issues and difficult shadows that make photography harder than it needs to be."
+	},
+	{
+		"id": 24,
+		"title": "Spend Less Time on Social Media",
+		"key_points": [
+			"Algorithms prioritize trends over artistic growth.",
+			"Share photos in person or via email for a healthier experience."
+		],
+		"description": "Social media algorithms prioritize trends and advertising over artistic growth, which can be overwhelming. Try sharing photos in person, via email, or even physical mail. It's often a healthier and more fun way to engage with your audience."
+	},
+	{
+		"id": 25,
+		"title": "Have Fun!",
+		"key_points": [
+			"Don't get bogged down in gear debates.",
+			"The best photographers are those who enjoy the process."
+		],
+		"description": "Photography is supposed to be a source of joy. Don't let the spark die by taking it too seriously or getting caught up in camera brand debates. Remember why you liked taking pictures in the first place: it's a way to see amazing sights and meet creative people. The best photographers are usually the ones having the most fun."
+	}
+]
+

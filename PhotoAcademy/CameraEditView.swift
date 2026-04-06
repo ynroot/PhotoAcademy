@@ -2,11 +2,20 @@ import SwiftUI
 import SwiftData
 import PhotosUI
 
-struct EditCameraView: View {
-	@Bindable var camera: CameraModel
+struct CameraEditView: View {
 	@Environment(\.dismiss) private var dismiss
+	@Environment(\.modelContext) private var context
+	
+	@Bindable var camera: CameraModel
+	let mode: CameraEditMode
 	
 	@State private var selectedImage: PhotosPickerItem?
+	
+	// Toast
+	@State private var showToast = false
+	@State private var toastMessage = ""
+	@State private var toastColor: Color = .green
+	@State private var toastIcon = "checkmark.circle"
 	
 	var body: some View {
 		NavigationStack {
@@ -25,20 +34,17 @@ struct EditCameraView: View {
 							.cornerRadius(12)
 					}
 				}
-				.onChange(of: selectedImage, initial: false) { oldValue, newValue in
+				.onChange(of: selectedImage) { _, newValue in
 					Task {
 						if let data = try? await newValue?.loadTransferable(type: Data.self) {
 							camera.imageData = data
 						}
 					}
 				}
-
-
-
 				
 				// MARK: - Basic Info
 				Section("Basic Info") {
-					TextField("Name", text: $camera.name)
+					TextField("Camera Name", text: $camera.name)
 				}
 				
 				// MARK: - Specs
@@ -52,28 +58,50 @@ struct EditCameraView: View {
 					TextField("Weight", text: $camera.weight)
 				}
 				
-				// MARK: - description_note
-				Section("description_note") {
-					TextField("description_note", text: $camera.description_note, axis: .vertical)
+				// MARK: - Notes
+				Section("Notes") {
+					TextField("Description / Notes", text: $camera.description_note, axis: .vertical)
 						.lineLimit(4...10)
 				}
 			}
-			.navigationTitle("Edit Camera")
+			.navigationTitle(mode == .add ? "Add Camera" : "Edit Camera")
 			.toolbar {
-				Button("Done") { dismiss() }
+				ToolbarItem(placement: .topBarLeading) {
+					Button("Cancel") { dismiss() }
+				}
+				
+				ToolbarItem(placement: .topBarTrailing) {
+					Button(mode == .add ? "Add" : "Save") {
+						saveCamera()
+					}
+				}
 			}
 		}
+		.toast(isPresented: $showToast, message: toastMessage, systemImage: toastIcon, color: toastColor)
 	}
-}
-
-#Preview {
-	let config = ModelConfiguration(isStoredInMemoryOnly: true)
-	let container = try! ModelContainer(for: CameraModel.self, configurations: config)
-	let context = container.mainContext
 	
-	let sample = CameraModel.example
-	context.insert(sample)
+	// MARK: - Save Logic
+	private func saveCamera() {
+		do {
+			try context.save()
+			
+			if mode == .add {
+				showFeedback("Camera added", icon: "plus.circle", color: .blue)
+			} else {
+				showFeedback("Camera updated", icon: "checkmark.circle", color: .green)
+			}
+			
+			dismiss()
+			
+		} catch {
+			showFeedback("Save failed", icon: "xmark.octagon", color: .red)
+		}
+	}
 	
-	return EditCameraView(camera: sample)
-		.modelContainer(container)
+	private func showFeedback(_ message: String, icon: String, color: Color) {
+		toastMessage = message
+		toastIcon = icon
+		toastColor = color
+		withAnimation { showToast = true }
+	}
 }
