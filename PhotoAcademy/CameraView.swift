@@ -1,11 +1,4 @@
 //
-//  CameraDetailsView.swift
-//  PhotoAcademy
-//
-//  Created by ynroot on 06/04/2026.
-//
-
-//
 //  CameraView.swift
 //  PhotoAcademy
 //
@@ -24,17 +17,30 @@ struct CameraView: View {
 			ScrollView {
 				VStack(alignment: .leading, spacing: 20) {
 					
-					Image(camera.imageName)
-						.resizable()
-						.scaledToFit()
-						.frame(maxWidth: .infinity)
-						.cornerRadius(16)
-						.shadow(radius: 6)
+					// MARK: - Camera Image (uploaded or placeholder)
+					if let data = camera.imageData,
+					   let uiImage = UIImage(data: data) {
+						Image(uiImage: uiImage)
+							.resizable()
+							.scaledToFit()
+							.frame(maxWidth: .infinity)
+							.cornerRadius(16)
+							.shadow(radius: 6)
+					} else {
+						Image(systemName: "camera")
+							.resizable()
+							.scaledToFit()
+							.frame(height: 200)
+							.foregroundColor(.gray)
+							.padding()
+					}
 					
+					// MARK: - Camera Name
 					Text(camera.name)
 						.font(.largeTitle.bold())
 						.padding(.top, 8)
 					
+					// MARK: - Specs Section
 					VStack(alignment: .leading, spacing: 12) {
 						Text("Specifications")
 							.font(.title2.bold())
@@ -47,26 +53,17 @@ struct CameraView: View {
 						specRow(label: "Video", value: camera.videoSpecs)
 						specRow(label: "Weight", value: camera.weight)
 						
+						// MARK: - Note Section
 						Text("Note")
 							.font(.title2.bold())
+						
 						Text(camera.description_note)
 							.font(.body)
 							.foregroundColor(.secondary)
-						
 					}
 					.padding()
 					.background(.ultraThinMaterial)
 					.cornerRadius(16)
-					
-//					VStack(alignment: .leading, spacing: 12) {
-//						Text("About This Camera")
-//							.font(.title2.bold())
-//						
-//						Text(camera.description_note)
-//							.font(.body)
-//							.foregroundColor(.secondary)
-//					}
-//					.padding(.bottom, 40)
 				}
 				.padding()
 			}
@@ -82,6 +79,7 @@ struct CameraView: View {
 		}
 	}
 	
+	// MARK: - Spec Row Component
 	@ViewBuilder
 	private func specRow(label: String, value: String) -> some View {
 		HStack {

@@ -37,8 +37,19 @@ struct CameraListView: View {
             .navigationTitle("My Cameras")
             .toolbar {
                 Button {
-                    let newCamera = CameraModel.example
-                    context.insert(newCamera)
+					let newCamera = CameraModel(
+						name: "",
+						sensor: "",
+						megapixels: "",
+						mount: "",
+						isoRange: "",
+						shutterSpeedRange: "",
+						videoSpecs: "",
+						weight: "",
+						description_note: ""
+					)
+					context.insert(newCamera)
+
                 } label: {
                     Image(systemName: "plus")
                 }
