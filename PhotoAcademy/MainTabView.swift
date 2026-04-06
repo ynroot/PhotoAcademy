@@ -23,8 +23,7 @@ struct MainTabView: View {
             CameraView(camera: CameraModel.example)
                 .tabItem {
                     Label("My Camera", systemImage: "camera")
-                }
-            
+                }            
         }
     }
 }
