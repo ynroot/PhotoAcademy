@@ -1,7 +1,27 @@
 [
   {
     "id": "A1F3C2B1-9D44-4A0A-8E11-1C2F3A4B5C6D",
-    "title": "Portrait in Window Light",
+    "title": "Stair to...",
+    "imageName": "portrait_stair",
+    "aperture": "f/2.8",
+    "shutterSpeed": "1/160",
+    "iso": "400",
+    "focalLength": "50mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 50mm f/1.8",
+    "description": "Soft portrait using natural window light. The subject is positioned at 45° to the window to create gentle shadows and depth.",
+    "tips": [
+      "Ask the subject to turn slightly toward the light source.",
+      "Use a wide aperture to blur the background.",
+      "Increase ISO slightly if the room is dark."
+    ],
+    "category": "Portrait",
+    "categoryImage": "category_portrait",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": "A1F3C2B1-9D44-4A0A-8E11-1C2F3A9B5C6D",
+    "title": "big Light",
     "imageName": "portrait_window_light",
     "aperture": "f/2.8",
     "shutterSpeed": "1/160",
@@ -22,7 +42,7 @@
   {
     "id": "B2E4D3C2-7A55-4F11-9C22-2D3E4F5A6B7C",
     "title": "Street at Night",
-    "imageName": "street_night",
+    "imageName": "low",
     "aperture": "f/1.8",
     "shutterSpeed": "1/60",
     "iso": "3200",
@@ -41,8 +61,8 @@
   },
   {
     "id": "C3D5E4F3-6B66-4A22-8D33-3E4F5A6B7C8D",
-    "title": "Sunset Landscape",
-    "imageName": "landscape_sunset",
+    "title": "Sunset vibe",
+    "imageName": "landscape_green",
     "aperture": "f/8",
     "shutterSpeed": "1/125",
     "iso": "200",
@@ -61,7 +81,7 @@
   },
   {
     "id": "D4E6F5A4-5C77-4B33-9E44-4F5A6B7C8D9E",
-    "title": "Macro Flower Close-Up",
+    "title": "Flower Close-Up",
     "imageName": "macro_flower",
     "aperture": "f/4",
     "shutterSpeed": "1/250",
@@ -81,8 +101,28 @@
   },
   {
     "id": "E5F7A6B5-4D88-4C44-8F55-5A6B7C8D9E0F",
-    "title": "Fast Action Sports",
-    "imageName": "sports_action",
+    "title": "Fast passe",
+    "imageName": "raby",
+    "aperture": "f/2.8",
+    "shutterSpeed": "1/1000",
+    "iso": "800",
+    "focalLength": "105mm",
+    "camera": "Canon EOS R",
+    "lens": "RF 70-200mm f/2.8",
+    "description": "High-speed sports shot freezing motion during a jump. Fast shutter speed ensures crisp action.",
+    "tips": [
+      "Use AI Servo/Continuous AF mode.",
+      "Keep shutter speed above 1/1000 for fast movement.",
+      "Track the subject smoothly to maintain focus."
+    ],
+    "category": "Sports",
+    "categoryImage": "category_sports",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "E5F7A6B3-4D88-4C44-8F55-5A6B7C8D9E0F",
+    "title": "footkiller",
+    "imageName": "foot",
     "aperture": "f/2.8",
     "shutterSpeed": "1/1000",
     "iso": "800",

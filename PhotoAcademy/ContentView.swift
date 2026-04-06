@@ -34,18 +34,6 @@ struct ContentView: View {
                                         .frame(width: 180, height: 180)
                                         .clipped()
 
-
-                                    // Gradient overlay for readability
-                                   /**
-                                    LinearGradient(
-                                        colors: [Color.black.opacity(0.0), Color.black.opacity(0.55)],
-                                        startPoint: .center,
-                                        endPoint: .bottom
-                                    )
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                    **/
-                                   
-
                                     Text(category)
                                         .font(.headline.weight(.semibold))
                                         .foregroundColor(.white)

@@ -11,7 +11,7 @@ struct CategoryDetailView: View {
             LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(photos) { photo in
                     NavigationLink(destination: PhotoDetailView(photo: photo)) {
-                        ZStack(alignment: .bottom) {
+                      /**  ZStack(alignment: .bottom) {
                             Image(photo.imageName)
                                 .resizable()
                                 .scaledToFill()
@@ -31,6 +31,27 @@ struct CategoryDetailView: View {
                         .background(Color(.secondarySystemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .contentShape(Rectangle())
+                        **/
+                        
+                        ZStack(alignment: .bottomLeading) {
+                            Image(photo.imageName)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 180, height: 180)
+                                .clipped()
+
+                            Text(photo.title)
+                                .font(.headline.weight(.semibold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 12)
+                                .padding(.bottom, 16)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 160)
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentShape(Rectangle())
+                        .frame(maxWidth: .infinity, alignment: .center)
                     }
                 }
             }
