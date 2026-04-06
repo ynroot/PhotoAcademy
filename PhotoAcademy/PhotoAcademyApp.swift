@@ -27,6 +27,9 @@ struct PhotoAcademyApp: App {
             MainTabView()
         }
         .modelContainer(sharedModelContainer)
+		.modelContainer(for: [CameraModel.self])
+
+		
     }
 }
 
