@@ -24,7 +24,7 @@ struct PhotoAcademyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+			SplashView()
         }
         .modelContainer(sharedModelContainer)
 		.modelContainer(for: [CameraModel.self])

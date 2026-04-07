@@ -16,7 +16,7 @@ struct MainTabView: View {
                 }
 			TipView()
 				.tabItem {
-					Label("Tips", systemImage: "questionmark.circle")
+					Label("Tips", systemImage: "wand.and.sparkles")
 				}
             FavoritesView()
                 .tabItem {
