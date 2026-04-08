@@ -27,7 +27,6 @@ struct PhotoAcademyApp: App {
 			SplashView()
         }
         .modelContainer(sharedModelContainer)
-		.modelContainer(for: [CameraModel.self])
 
 		
     }

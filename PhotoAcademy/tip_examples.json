@@ -1,5 +1,14 @@
 [
 	{
+		"id": 24,
+		"title": "Spend Less Time on Social Media",
+		"key_points": [
+			"Algorithms prioritize trends over artistic growth.",
+			"Share photos in person or via email for a healthier experience."
+		],
+		"description": "Social media algorithms prioritize trends and advertising over artistic growth, which can be overwhelming. Try sharing photos in person, via email, or even physical mail. It's often a healthier and more fun way to engage with your audience."
+	},
+	{
 		"id": 1,
 		"title": "Work with Your Composition",
 		"key_points": [
@@ -220,15 +229,6 @@
 	},
 	{
 		"id": 24,
-		"title": "Spend Less Time on Social Media",
-		"key_points": [
-			"Algorithms prioritize trends over artistic growth.",
-			"Share photos in person or via email for a healthier experience."
-		],
-		"description": "Social media algorithms prioritize trends and advertising over artistic growth, which can be overwhelming. Try sharing photos in person, via email, or even physical mail. It's often a healthier and more fun way to engage with your audience."
-	},
-	{
-		"id": 25,
 		"title": "Have Fun!",
 		"key_points": [
 			"Don't get bogged down in gear debates.",

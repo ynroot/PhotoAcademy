@@ -5,12 +5,13 @@ struct TipView: View {
 	
 	var body: some View {
 		NavigationStack {
-			List(tips) { tip in
-				NavigationLink {
-					TipDetailView(tip: tip)
-				} label: {
-					Text(tip.title)
-						.font(.headline)
+			List {
+				ForEach(Array(tips.enumerated()), id: \.offset) { index, tip in
+					NavigationLink {
+						TipDetailView(tip: tip)
+					} label: {
+						KeyPointItem(point: tip.title, index: index + 0)
+					}
 				}
 			}
 			.navigationTitle("Photography Tips")

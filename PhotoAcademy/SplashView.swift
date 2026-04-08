@@ -14,7 +14,7 @@ struct SplashView: View {
     
     var body: some View {
         if isActive {
-            MainTabView()   // your main view
+            ContentView()   // your main view
         } else {
             VStack(spacing: 20) {
                 Image(systemName: "camera.aperture")
@@ -43,4 +43,7 @@ struct SplashView: View {
             }
         }
     }
+}
+#Preview{
+	SplashView()
 }
