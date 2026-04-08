@@ -35,10 +35,14 @@ struct PhotoCategoryView: View {
                                         .clipped()
 
                                     Text(category)
-                                        .font(.headline.weight(.semibold))
+                                        .font(.headline.weight(.heavy))
                                         .foregroundColor(.white)
                                         .padding(.horizontal, 12)
                                         .padding(.bottom, 16)
+										.shadow(color: .black.opacity(0.9),
+												radius: 6,
+												x: 0,
+												y: 3)
                                 }
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 160)

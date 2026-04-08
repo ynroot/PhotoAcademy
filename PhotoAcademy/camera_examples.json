@@ -1,0 +1,124 @@
+{
+	"cameraTypes": [
+		{
+			"id": 1,
+			"category": "Professional_Cameras",
+			"name": "DSLR Cameras",
+			"imageName": "dslr",
+			"description": "Professional cameras with mirrors and optical viewfinders for full manual control and lens versatility.",
+			"pros": [
+				"Full control over settings",
+				"Wide range of interchangeable lenses",
+				"Excellent image quality"
+			],
+			"cons": [
+				"Bulky and heavy",
+				"Expensive",
+				"Steep learning curve"
+			]
+		},
+		{
+			"id": 2,
+			"category": "Professional_Cameras",
+			"name": "Mirrorless Cameras",
+			"imageName": "mirrorless",
+			"description": "Compact digital cameras without mirrors, lightweight with top-tier image quality and performance.",
+			"pros": [
+				"Lightweight and portable",
+				"Interchangeable lenses",
+				"Fast autofocus and sharp images"
+			],
+			"cons": [
+				"Shorter battery life",
+				"Fewer accessories available",
+				"Electronic viewfinder and lag"
+			]
+		},
+		{
+			"id": 3,
+			"category": "Professional_Cameras",
+			"name": "Medium Format Cameras",
+			"imageName": "medium_format",
+			"description": "High-end professional cameras with extra-large sensors for exceptional detail and quality.",
+			"pros": [
+				"Outstanding image quality",
+				"Wide dynamic range",
+				"Shallow depth of field"
+			],
+			"cons": [
+				"Extremely expensive",
+				"Large and heavy",
+				"Slower autofocus"
+			]
+		},
+		{
+			"id": 4,
+			"category": "Everyday_Use",
+			"name": "Compact Cameras",
+			"imageName": "compact",
+			"description": "Small, automatic cameras designed for convenience and quick everyday photography.",
+			"pros": [
+				"Simple and user-friendly",
+				"Lightweight and pocket-sized",
+				"Affordable"
+			],
+			"cons": [
+				"Limited features",
+				"Small sensor = lower image quality",
+				"Minimal manual control"
+			]
+		},
+		{
+			"id": 5,
+			"category": "Everyday_Use",
+			"name": "Bridge Cameras",
+			"imageName": "bridge",
+			"description": "Hybrid cameras bridging the gap between point-and-shoot and DSLR, featuring built-in zoom lenses.",
+			"pros": [
+				"Easy to use",
+				"Versatile zoom range",
+				"More affordable than DSLRs"
+			],
+			"cons": [
+				"Fixed lens (non-upgradable)",
+				"Lower image quality",
+				"Less manual control"
+			]
+		},
+		{
+			"id": 6,
+			"category": "Adventure_Creative",
+			"name": "Film Cameras",
+			"imageName": "film",
+			"description": "Traditional analog cameras using film rolls, perfect for photographers exploring classic techniques.",
+			"pros": [
+				"Timeless aesthetic and authentic look",
+				"High-quality results",
+				"Great for skill-building"
+			],
+			"cons": [
+				"Film and development costs",
+				"No instant feedback screen",
+				"Requires patience and experience"
+			]
+		},
+		{
+			"id": 7,
+			"category": "Everyday_Use",
+			"name": "Instant Cameras",
+			"imageName": "instant",
+			"description": "Fun, compact cameras that print photos instantly for nostalgic appeal.",
+			"pros": [
+				"Instant printed photos",
+				"Easy to use",
+				"Great for events and travel"
+			],
+			"cons": [
+				"Film can be pricey",
+				"Limited settings",
+				"Lower image resolution"
+			]
+		},
+	]
+}
+

@@ -11,10 +11,11 @@ struct ContentView: View {
 				.tabItem {
 					Label("Tips", systemImage: "wand.and.sparkles")
 				}
-			//            FavoritesView()
-			//                .tabItem {
-			//                    Label("Favorites", systemImage: "heart")
-			//                }
+			CameraTypeView()
+				.tabItem {
+					Label("Cam Type", systemImage: "camera")
+				}
+			            
 			//			CameraListView()
 			//				.tabItem {
 			//					Label("My Camera", systemImage: "camera")

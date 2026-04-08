@@ -11,27 +11,7 @@ struct CategoryDetailView: View {
             LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(photos) { photo in
                     NavigationLink(destination: PhotoDetailView(photo: photo)) {
-                      /**  ZStack(alignment: .bottom) {
-                            Image(photo.imageName)
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 180, height: 180)
-                                .clipped()
-                                .cornerRadius(16)
-                            
-                            Text(photo.title)
-                                .font(.headline.weight(.bold))
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 12)
-                                .padding(.bottom, 16)
-                                //.frame(maxWidth: .infinity, alignment: .center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 160)
-                        .background(Color(.secondarySystemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .contentShape(Rectangle())
-                        **/
+                     
                         
                         ZStack(alignment: .bottomLeading) {
                             Image(photo.imageName)
@@ -41,10 +21,14 @@ struct CategoryDetailView: View {
                                 .clipped()
 
                             Text(photo.title)
-                                .font(.headline.weight(.semibold))
+                                .font(.headline.weight(.heavy))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 12)
                                 .padding(.bottom, 16)
+								.shadow(color: .black.opacity(0.9),
+										radius: 6,
+										x: 0,
+										y: 3)
                         }
                         .frame(maxWidth: .infinity)
                         .frame(height: 160)

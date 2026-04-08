@@ -1,3 +1,11 @@
+//
+//  CameraTypeListView.swift
+//  PhotoAcademy
+//
+//  Created by ynroot on 08/04/2026.
+//
+
+
 import SwiftUI
 
 struct CameraTypeListView: View {
@@ -28,25 +36,62 @@ struct CameraTypeCard: View {
     let cameraType: CameraType
     
     var body: some View {
-        VStack(spacing: 12) {
-            Image(cameraType.imageName)
-                .resizable()
-                .scaledToFill()
-                .frame(height: 140)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .shadow(color: .black.opacity(0.1), radius: 8, y: 4)
-            
-            Text(cameraType.name)
-                .font(.headline)
-                .fontWeight(.semibold)
-                .foregroundColor(.primary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .shadow(color: .black.opacity(0.08), radius: 12, y: 6)
+		
+			
+			
+			ZStack(alignment: .bottomLeading) {
+				Image(cameraType.imageName)
+					.resizable()
+					.scaledToFill()
+					.frame(width: 180, height: 180)
+					.clipped()
+				
+				Text(cameraType.name)
+					.font(.headline.weight(.heavy))
+					.shadow(radius: 12)
+					.foregroundColor(.white)
+					.padding(.horizontal, 12)
+					.padding(.bottom, 16)
+					.shadow(color: .black.opacity(0.9),
+					   radius: 6,
+					   x: 0,
+					   y: 3)
+			}
+			.frame(maxWidth: .infinity)
+			.frame(height: 160)
+			.background(Color(.secondarySystemBackground))
+			.clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+			.contentShape(Rectangle())
+			.frame(maxWidth: .infinity, alignment: .center)
+	
     }
 }
+
+#Preview {
+	NavigationStack {
+		let mockVM = CameraTypeViewModel()
+		mockVM.cameraTypes = [
+			CameraType(
+				id: 7,
+				category: "Everyday_Use",
+				name: "Instant Cameras",
+				imageName: "instant",
+				description: "Fun, compact cameras that print photos instantly for nostalgic appeal.",
+				pros: [
+					"Instant printed photos",
+					"Easy to use",
+					"Great for events and travel"
+				],
+				cons: [
+					"Film can be pricey",
+					"Limited settings",
+					"Lower image resolution"
+				]
+			)
+		]
+		
+		return CameraTypeListView(viewModel: mockVM)
+	}
+}
+
+
