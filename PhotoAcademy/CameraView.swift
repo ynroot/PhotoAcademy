@@ -8,13 +8,14 @@
 
 import SwiftUI
 
-struct CameraTypeView: View {
-	@StateObject private var viewModel = CameraTypeViewModel()
+struct CameraView: View {
+	
+	@StateObject private var viewModel = CameraViewModel()
 	
 	var body: some View {
 		NavigationStack {
-			CameraTypeListView(viewModel: viewModel)
-				.navigationTitle("Camera Types")
+			CameraListView(viewModel: viewModel)
+				.navigationTitle("Cameras")
 		}
 		.task {
 			await viewModel.loadCameraTypes()
@@ -26,5 +27,6 @@ struct CameraTypeView: View {
 }
 
 #Preview {
-	CameraTypeView()
+	CameraView()
 }
+

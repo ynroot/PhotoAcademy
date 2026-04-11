@@ -8,8 +8,8 @@
 
 import SwiftUI
 
-struct CameraTypeListView: View {
-    @ObservedObject var viewModel: CameraTypeViewModel
+struct CameraListView: View {
+    @ObservedObject var viewModel: CameraViewModel
     
     private let columns = [
         GridItem(.flexible(), spacing: 16),
@@ -21,7 +21,7 @@ struct CameraTypeListView: View {
             LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(viewModel.cameraTypes) { cameraType in
                     NavigationLink {
-                        CameraTypeDetailView(cameraType: cameraType)
+                        CameraDetailView(cameraType: cameraType)
                     } label: {
                         CameraTypeCard(cameraType: cameraType)
                     }
@@ -69,7 +69,7 @@ struct CameraTypeCard: View {
 
 #Preview {
 	NavigationStack {
-		let mockVM = CameraTypeViewModel()
+		let mockVM = CameraViewModel()
 		mockVM.cameraTypes = [
 			CameraType(
 				id: 7,
@@ -90,7 +90,7 @@ struct CameraTypeCard: View {
 			)
 		]
 		
-		return CameraTypeListView(viewModel: mockVM)
+		return CameraListView(viewModel: mockVM)
 	}
 }
 

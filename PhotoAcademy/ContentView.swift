@@ -5,15 +5,15 @@ struct ContentView: View {
 		TabView {
 			PhotoCategoryView()
 				.tabItem {
-					Label("Categories", systemImage: "tag.fill")
+					Label("Explore", systemImage: "tag.fill")
 				}
 			TipView()
 				.tabItem {
-					Label("Tips", systemImage: "wand.and.sparkles")
+					Label("Learn", systemImage: "wand.and.sparkles")
 				}
-			CameraTypeView()
+			CameraView()
 				.tabItem {
-					Label("Cam Type", systemImage: "camera")
+					Label("Gear", systemImage: "camera")
 				}
 			            
 			//			CameraListView()

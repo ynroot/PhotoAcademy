@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct CameraTypeDetailView: View {
+struct CameraDetailView: View {
     let cameraType: CameraType
     
     var body: some View {
@@ -74,6 +74,7 @@ struct CameraTypeDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+
 struct TipsSection1: View {
 	let tips: [String]
 	

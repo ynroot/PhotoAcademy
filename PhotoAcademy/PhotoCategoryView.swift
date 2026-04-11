@@ -15,9 +15,15 @@ struct PhotoCategoryView: View {
         return Array(set).sorted()
     }
     
-    private var columns: [GridItem] {
-        [GridItem(.flexible()), GridItem(.flexible())]
-    }
+//    private var columns: [GridItem] {
+//        [GridItem(.flexible()), GridItem(.flexible())]
+//    }
+	
+	private let columns = [
+		GridItem(.flexible(), spacing: 16),
+		GridItem(.flexible(), spacing: 16)
+	]
+	
     
     var body: some View {
         NavigationStack {
@@ -57,7 +63,7 @@ struct PhotoCategoryView: View {
                 }
                 .padding()
             }
-            .navigationTitle("PhotoAcademy")
+            .navigationTitle("Photography")
         }
     }
 }

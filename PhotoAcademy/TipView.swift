@@ -14,7 +14,7 @@ struct TipView: View {
 					}
 				}
 			}
-			.navigationTitle("Photography Tips")
+			.navigationTitle("Tips")
 			.onAppear {
 				loadTips()
 			}
