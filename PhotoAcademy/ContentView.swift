@@ -1,5 +1,6 @@
 import SwiftUI
 
+
 struct ContentView: View {
 	var body: some View {
 		TabView {
@@ -15,13 +16,6 @@ struct ContentView: View {
 				.tabItem {
 					Label("Gear", systemImage: "camera")
 				}
-			            
-			//			CameraListView()
-			//				.tabItem {
-			//					Label("My Camera", systemImage: "camera")
-			//				}
-			//
-			
 		}
 	}
 }
