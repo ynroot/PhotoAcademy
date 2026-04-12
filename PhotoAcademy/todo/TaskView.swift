@@ -1,96 +1,174 @@
+////
+////  ToDoView.swift
+////  PhotoAcademy
+////
+////  Created by ynroot on 11/04/2026.
+////
 //
-//  ToDoView.swift
-//  PhotoAcademy
+//import SwiftUI
+//import SwiftData
 //
-//  Created by ynroot on 11/04/2026.
+//struct TaskView: View {
+//    @State private var taskCount: Int = 0
+//    @Query private var tasks:[TaskModel] // taskModel class
+//    @Environment(\.modelContext) private var modelContext
+//    @State private var newTaskTitle = ""
+//    
+//    var body: some View {
+//        
+//        VStack{
+//            
+//            // LIST OF TASKS
+//            let orderedTasks = tasks.sorted { !$0.isCompleted && $1.isCompleted }
+//            
+//            NavigationStack{
+//                HStack{
+//                    TextField("New task",text: $newTaskTitle)
+//                        .textFieldStyle(.roundedBorder)
+//                    Button("Add"){
+//                        addTask()
+//                    }
+//                    .buttonStyle(.borderedProminent)
+//                    .disabled(newTaskTitle.isEmpty)
+//                }
+//                .padding()
+//                List {
+//                    
+//                    if orderedTasks.isEmpty {
+//                        Text("No tasks available")
+//                            .foregroundStyle(.secondary)
+//                    } else {
+//                        ForEach(orderedTasks) { task in
+//                            HStack {
+//                                Text(task.title)
+//                                    .strikethrough(task.isCompleted)
+//                                Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
+//                            }
+//                            .onTapGesture {
+//                                toggleTask(task)
+//                            }
+//                        }
+//                        .onDelete(perform: deleteTask)
+//                    }
+//                }
+//                .navigationTitle("Tasks Tracker")
+//            }
 //
+//           
+//        }
+//        .onAppear {
+//                print("Tasks count: \(tasks.count)")
+//            }
+//    }
+//    
+//    private func addTask() {
+//        let newTask = TaskModel(title: newTaskTitle)
+//        modelContext.insert(newTask) // save to database
+//        newTaskTitle = ""
+//    }
+//    
+//    private func toggleTask(_ task: TaskModel){
+//        task.isCompleted.toggle() // autosave to database
+//        }
+//    
+//    private func deleteTask(at offsets: IndexSet) {
+//        for index in offsets {
+//            modelContext.delete(tasks[index])
+//        }
+//    }
+//}
+//    
+//    
+//
+//
+//
+//#Preview {
+//    TaskView()
+//        .modelContainer(for: TaskModel.self, inMemory: true)
+//}
+//
+
 
 import SwiftUI
+import SwiftData
 
 struct TaskView: View {
-    @State private var taskCount: Int = 0
-    @State private var tasks: [TaskModel] = [
-        TaskModel(title: "Learn Swift 1", isCompleted: true),
-        TaskModel(title: "Learn SwiftUI 2"),
-        TaskModel(title: "Learn SwiftUI 3"),
-    ]
+    @Query private var tasks: [TaskModel]
+    @Environment(\.modelContext) private var modelContext
     @State private var newTaskTitle = ""
-    
+
     var body: some View {
-        VStack{
-            Text("Task Tracker")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-                .padding(.bottom)
-            HStack{
-                TextField("New task",text: $newTaskTitle)
-                    .textFieldStyle(.roundedBorder)
-                Button("Add"){
-                    addTask()
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(newTaskTitle.isEmpty)
-            }
-            
-            // LIST OF TASKS
-//                List {
-//                    ForEach(tasks.sorted { !$0.isCompleted && $1.isCompleted}) { task in
-//                        HStack{
-//                            /*@START_MENU_TOKEN@*/Text(task.title)/*@END_MENU_TOKEN@*/
-//                                .strikethrough(task.isCompleted)
-//                            Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
-//                        }
-//                        .onTapGesture {
-//                            toggleTask(task)
-//                            print("toggle task id: \(task.id)")
-//                        }
-//
-//                    }
-//                    .onDelete(perform: deleteTask)
-//                }
-            let orderedTasks = tasks.sorted { !$0.isCompleted && $1.isCompleted }
+        NavigationStack {
+            VStack(spacing: 16) {
 
-            List {
-                if orderedTasks.isEmpty {
-                    Text("No tasks available")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(orderedTasks) { task in
-                        HStack {
-                            Text(task.title)
-                                .strikethrough(task.isCompleted)
-                            Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
-                        }
-                        .onTapGesture {
-                            toggleTask(task)
-                        }
+                // INPUT BAR
+                HStack {
+                    TextField("New task", text: $newTaskTitle)
+                        .textFieldStyle(.roundedBorder)
+
+                    Button("Add") {
+                        addTask()
                     }
-                    .onDelete(perform: deleteTask)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(newTaskTitle.isEmpty)
+                }
+                .padding(.horizontal)
+
+                // SORTED TASKS
+                let orderedTasks = tasks.sorted { !$0.isCompleted && $1.isCompleted }
+
+                // LIST
+                List {
+                    if orderedTasks.isEmpty {
+                        Text("No tasks available")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(orderedTasks) { task in
+                            HStack {
+                                Text(task.title)
+                                    .strikethrough(task.isCompleted)
+
+                                Spacer()
+
+                                Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
+                                    .foregroundStyle(task.isCompleted ? .green : .gray)
+                            }
+                            .contentShape(Rectangle()) // makes whole row tappable
+                            .onTapGesture {
+                                toggleTask(task)
+                            }
+                        }
+                        .onDelete(perform: deleteTask)
+                    }
                 }
             }
-
-           
+            .navigationTitle("Task Tracker")
         }
-        .padding()
+        .onAppear {
+            print("Tasks count: \(tasks.count)")
+        }
     }
-    
+
+    // MARK: - CRUD
+
     private func addTask() {
         let newTask = TaskModel(title: newTaskTitle)
-        tasks.append(newTask)
+        modelContext.insert(newTask)
         newTaskTitle = ""
     }
-    
-    private func toggleTask(_ task: TaskModel){
-        if let index = tasks.firstIndex(where: { $0.id == task.id} ){
-            tasks[index].isCompleted.toggle()
-        }
+
+    private func toggleTask(_ task: TaskModel) {
+        task.isCompleted.toggle()
     }
-    
-    private func deleteTask(at offsets: IndexSet){
-        tasks.remove(atOffsets: offsets)
+
+    private func deleteTask(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(tasks[index])
+        }
     }
 }
 
 #Preview {
     TaskView()
+        .modelContainer(for: TaskModel.self, inMemory: true)
 }
