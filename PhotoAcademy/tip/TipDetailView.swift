@@ -1,8 +1,13 @@
 import SwiftUI
+import SwiftData
 
 struct TipDetailView: View {
 	let tip: TipModel
 	@Environment(\.colorScheme) var colorScheme
+    @Environment(\.modelContext) private var modelContext
+    
+    @State private var showToast = false
+    @State private var toastMessage = ""
 
 
 	
@@ -37,16 +42,47 @@ struct TipDetailView: View {
 		)
 		.navigationTitle(tip.title)
 		.navigationBarTitleDisplayMode(.large)
-		.toolbar {
-			ToolbarItem(placement: .topBarTrailing) {
-				Button(action: {}) {
-					Image(systemName: "bookmark.fill")
-						.font(.title3)
-						.foregroundStyle(.secondary)
-				}
-			}
-		}
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    addTaskFromTip()
+                } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(.blue)
+                }
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if showToast {
+                ToastView(message: toastMessage)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .padding(.bottom, 20)
+            }
+        }
+
 	}
+    
+    private func addTaskFromTip() {
+        let newTask = TaskModel(title: tip.title, iconName: "wand.and.sparkles")
+        modelContext.insert(newTask)
+        showToastMessage("Task added")
+    }
+    
+    private func showToastMessage(_ message: String) {
+        toastMessage = message
+
+        withAnimation {
+            showToast = true
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            withAnimation {
+                showToast = false
+            }
+        }
+    }
+    
 }
 
 // MARK: - Hero Header Section

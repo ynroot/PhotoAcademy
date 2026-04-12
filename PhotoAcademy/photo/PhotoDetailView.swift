@@ -1,11 +1,16 @@
 import SwiftUI
+import SwiftData
 
 struct PhotoDetailView: View {
 	let photo: PhotoExample
 	@State private var imageScale: CGFloat = 1.0
 	// NEW: State to control modal presentation
 	@State private var isImageExpanded = false
-	@Environment(\.colorScheme) var colorScheme
+	@Environment(\.colorScheme) var colorScheme // maybe not used
+    @Environment(\.modelContext) private var modelContext
+    
+    @State private var showToast = false
+    @State private var toastMessage = ""
 	
 	var body: some View {
 		ScrollView {
@@ -52,16 +57,44 @@ struct PhotoDetailView: View {
 		}
 		.navigationTitle(photo.title)
 		.navigationBarTitleDisplayMode(.large)
-		.toolbar {
-			ToolbarItem(placement: .topBarTrailing) {
-				Button(action: {}) {
-					Image(systemName: "ellipsis.circle.fill")
-						.font(.title3)
-						.foregroundStyle(.secondary)
-				}
-			}
-		}
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    addTaskFromPhoto()
+                } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(.blue)
+                }
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if showToast {
+                ToastView(message: toastMessage)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .padding(.bottom, 20)
+            }
+        }
 	}
+    private func addTaskFromPhoto() {
+        let newTask = TaskModel(title: photo.title, iconName: "tag.fill")
+        modelContext.insert(newTask)
+        showToastMessage("Task added")
+    }
+    
+    private func showToastMessage(_ message: String) {
+        toastMessage = message
+
+        withAnimation {
+            showToast = true
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            withAnimation {
+                showToast = false
+            }
+        }
+    }
 }
 
 // MARK: - Hero Image Section
