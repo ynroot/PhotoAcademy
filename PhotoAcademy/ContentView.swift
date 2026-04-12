@@ -16,6 +16,10 @@ struct ContentView: View {
 				.tabItem {
 					Label("Gear", systemImage: "camera")
 				}
+            TaskView()
+                .tabItem{
+                    Label("Tasks", systemImage: "pencil.and.list.clipboard")
+                }
 		}
 	}
 }

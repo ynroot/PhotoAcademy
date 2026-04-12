@@ -33,20 +33,42 @@ struct TaskView: View {
             }
             
             // LIST OF TASKS
+//                List {
+//                    ForEach(tasks.sorted { !$0.isCompleted && $1.isCompleted}) { task in
+//                        HStack{
+//                            /*@START_MENU_TOKEN@*/Text(task.title)/*@END_MENU_TOKEN@*/
+//                                .strikethrough(task.isCompleted)
+//                            Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
+//                        }
+//                        .onTapGesture {
+//                            toggleTask(task)
+//                            print("toggle task id: \(task.id)")
+//                        }
+//
+//                    }
+//                    .onDelete(perform: deleteTask)
+//                }
+            let orderedTasks = tasks.sorted { !$0.isCompleted && $1.isCompleted }
+
             List {
-                ForEach(tasks.sorted { !$0.isCompleted && $1.isCompleted}) { task in
-                    HStack{
-                        /*@START_MENU_TOKEN@*/Text(task.title)/*@END_MENU_TOKEN@*/
-                            .strikethrough(task.isCompleted)
-                        Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
+                if orderedTasks.isEmpty {
+                    Text("No tasks available")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(orderedTasks) { task in
+                        HStack {
+                            Text(task.title)
+                                .strikethrough(task.isCompleted)
+                            Image(systemName: task.isCompleted ? "checkmark.seal.fill" : "circlebadge")
+                        }
+                        .onTapGesture {
+                            toggleTask(task)
+                        }
                     }
-                    .onTapGesture {
-                        toggleTask(task)
-                        print("toggle task id: \(task.id)")
-                    }
-                    
+                    .onDelete(perform: deleteTask)
                 }
             }
+
            
         }
         .padding()
@@ -62,6 +84,10 @@ struct TaskView: View {
         if let index = tasks.firstIndex(where: { $0.id == task.id} ){
             tasks[index].isCompleted.toggle()
         }
+    }
+    
+    private func deleteTask(at offsets: IndexSet){
+        tasks.remove(atOffsets: offsets)
     }
 }
 
