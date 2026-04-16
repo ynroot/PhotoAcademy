@@ -40,8 +40,10 @@ struct TipDetailView: View {
 			)
 			.ignoresSafeArea()
 		)
-		.navigationTitle(tip.title)
-		.navigationBarTitleDisplayMode(.large)
+        //.navigationBarTitleDisplayMode(.inline)
+        //.navigationBarHidden(true)
+		//.navigationTitle(tip.title)
+		.navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -61,7 +63,9 @@ struct TipDetailView: View {
             }
         }
 
+
 	}
+    
     
     private func addTaskFromTip() {
         let newTask = TaskModel(title: tip.title, iconName: "wand.and.sparkles")
