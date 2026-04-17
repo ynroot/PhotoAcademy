@@ -13,25 +13,32 @@ private struct MainTab: Identifiable, Equatable {
 }
 
 struct ContentView: View {
-    // Using a static constant improves performance—these views aren't recreated every render.
+    @State private var selectedTab = 0
+
     private static let tabs: [MainTab] = [
         MainTab(title: "Explore", systemImage: "tag.fill", content: AnyView(PhotoCategoryView())),
         MainTab(title: "Learn", systemImage: "wand.and.sparkles", content: AnyView(TipView())),
         MainTab(title: "Gear", systemImage: "camera", content: AnyView(CameraView())),
         MainTab(title: "Tasks", systemImage: "pencil.and.list.clipboard", content: AnyView(TaskView()))
     ]
-    
+
     var body: some View {
-        TabView {
-            ForEach(Self.tabs) { tab in
+        TabView(selection: $selectedTab) {
+            ForEach(Array(Self.tabs.enumerated()), id: \.offset) { index, tab in
                 tab.content
                     .tabItem {
                         Label(tab.title, systemImage: tab.systemImage)
                     }
+                    .tag(index)   // ← IMPORTANT
             }
         }
+        .onChange(of: selectedTab) { oldValue, newValue in
+            HapticManager.soft()
+        }
+
     }
 }
+
 
 #Preview("Main ContentView Preview") {
     ContentView()

@@ -29,9 +29,9 @@ class CameraLoader: ObservableObject {
             self.cameraTypes = response.cameraTypes.sorted { $0.category < $1.category }
             
             print("✅ Successfully loaded \(cameraTypes.count) camera types")
-            for (index, cam) in cameraTypes.enumerated() {
-                print("   • [\(index)] \(cam.category) (\(cam.name))")
-            }
+//            for (index, cam) in cameraTypes.enumerated() {
+//                print("   • [\(index)] \(cam.category) (\(cam.name))")
+//            }
         } catch {
 			print("❌ Error loading JSON: \(error)")
 

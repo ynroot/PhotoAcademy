@@ -25,9 +25,9 @@ struct TipLoader {
             let tips = try decoder.decode([Tip].self, from: data)
 
             print("✅ Successfully loaded \(tips.count) tips")
-            for (index, tip) in tips.enumerated() {
-                print("   • [\(index)] \(tip.title)")
-            }
+//            for (index, tip) in tips.enumerated() {
+//                print("   • [\(index)] \(tip.title)")
+//            }
 
             return tips
 

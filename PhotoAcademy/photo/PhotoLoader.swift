@@ -29,9 +29,9 @@ class PhotoLoader: ObservableObject {
             self.photos = decoded
             
             print("✅ Successfully loaded \(photos.count) category")
-            for (index, photo) in photos.enumerated() {
-                print("   • [\(index)] \(photo.category) (\(photo.title))")
-            }
+//            for (index, photo) in photos.enumerated() {
+//                print("   • [\(index)] \(photo.category) (\(photo.title))")
+//            }
         } catch {
             print("Error decoding JSON: \(error)")
         }
