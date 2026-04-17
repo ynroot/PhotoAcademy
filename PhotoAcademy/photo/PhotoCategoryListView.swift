@@ -2,7 +2,7 @@ import SwiftUI
 
 struct CategoryDetailView: View {
     let category: String
-    let photos: [PhotoExample]
+    let photos: [Photo]
     
     var body: some View {
         let columns = [GridItem(.flexible()), GridItem(.flexible())]
@@ -10,9 +10,7 @@ struct CategoryDetailView: View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(photos) { photo in
-                    NavigationLink(destination: PhotoDetailView(photo: photo)) {
-                     
-                        
+                    NavigationLink(destination: PhotoDetailView(photo: photo)) {  
                         ZStack(alignment: .bottomLeading) {
                             Image(photo.imageName)
                                 .resizable()
@@ -30,13 +28,14 @@ struct CategoryDetailView: View {
 										x: 0,
 										y: 3)
                         }
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 160)
-                        .background(Color(.secondarySystemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .contentShape(Rectangle())
-                        .frame(maxWidth: .infinity, alignment: .center)
+                        .categoryCardStyle()
                     }
+                    .contentShape(Rectangle())   // ensures full card is tappable
+                    .simultaneousGesture(
+                        TapGesture().onEnded {
+                            HapticManager.soft()
+                        }
+                    )                    
                 }
             }
             .padding()
@@ -49,7 +48,7 @@ struct CategoryDetailView: View {
     CategoryDetailView(
         category: "Portrait",
         photos: [
-            PhotoExample(
+            Photo(
                 id: UUID(),
                 title: "Preview Photo",
                 imageName: "portrait_window_light",

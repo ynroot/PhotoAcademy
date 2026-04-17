@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct PhotoDetailView: View {
-	let photo: PhotoExample
+	let photo: Photo
 	@State private var imageScale: CGFloat = 1.0
 	// NEW: State to control modal presentation
 	@State private var isImageExpanded = false
@@ -60,6 +60,7 @@ struct PhotoDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    HapticManager.soft() // vibrate
                     addTaskFromPhoto()
                 } label: {
                     Image(systemName: "plus.circle.fill")
@@ -99,7 +100,7 @@ struct PhotoDetailView: View {
 
 // MARK: - Hero Image Section
 struct HeroImageSection: View {
-	let photo: PhotoExample
+	let photo: Photo
 	@Binding var imageScale: CGFloat
 	// NEW: Closure to handle the expansion request
 	let onExpand: () -> Void
@@ -155,9 +156,9 @@ struct HeroImageSection: View {
 						}
 				)
 			
-			Text(photo.title)
-				.font(.largeTitle.weight(.bold))
-				.foregroundStyle(.primary)
+//			Text(photo.title)
+//				.font(.largeTitle.weight(.bold))
+//				.foregroundStyle(.primary)
 		}
 	}
 }
@@ -261,7 +262,7 @@ struct FullScreenImageModal: View {
 
 // MARK: - Rest of the existing views (unchanged)
 struct CameraSettingsCard: View {
-	let photo: PhotoExample
+	let photo: Photo
 	
 	var body: some View {
 		VStack(alignment: .leading, spacing: 20) {
@@ -329,7 +330,7 @@ struct CameraSettingItem: View {
 }
 
 struct DescriptionSection: View {
-	let photo: PhotoExample
+	let photo: Photo
 	
 	var body: some View {
 		VStack(alignment: .leading, spacing: 16) {
@@ -386,7 +387,7 @@ struct TipCard: View {
 }
 
 struct MetadataFooter: View {
-	let photo: PhotoExample
+	let photo: Photo
 	
 	var body: some View {
 		HStack(spacing: 20) {
@@ -426,12 +427,12 @@ struct MetadataFooter: View {
 	}
 }
 
-// Ensure the PhotoExample definition is available (or replace it with your actual model)
-// struct PhotoExample: Identifiable { ... }
+// Ensure the Photo definition is available (or replace it with your actual model)
+// struct Photo: Identifiable { ... }
 
 #Preview {
 	NavigationStack {
-		PhotoDetailView(photo: PhotoExample(
+		PhotoDetailView(photo: Photo(
 			id: UUID(),
 			title: "Golden Hour Portrait",
 			imageName: "portrait_window_light",

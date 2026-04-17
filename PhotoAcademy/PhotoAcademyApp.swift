@@ -17,8 +17,6 @@ struct PhotoAcademyApp: App {
 			SplashView()
         }
         .modelContainer(for: TaskModel.self)
-
-		
     }
 }
 

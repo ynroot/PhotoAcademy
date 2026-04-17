@@ -8,16 +8,13 @@
 import SwiftUI
 
 struct PhotoCategoryView: View {
-    @StateObject private var viewModel = PhotoViewModel()
+    @StateObject private var loadPhotos = PhotoLoader()
     
     private var categories: [String] {
-        let set = Set(viewModel.photos.map { $0.category })
+        let set = Set(loadPhotos.photos.map { $0.category })
         return Array(set).sorted()
     }
     
-//    private var columns: [GridItem] {
-//        [GridItem(.flexible()), GridItem(.flexible())]
-//    }
 	
 	private let columns = [
 		GridItem(.flexible(), spacing: 16),
@@ -30,8 +27,9 @@ struct PhotoCategoryView: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(categories, id: \.self) { category in
-                        let filteredPhotos = viewModel.photos.filter { $0.category == category }
+                        let filteredPhotos = loadPhotos.photos.filter { $0.category == category }
                         if let photo = filteredPhotos.first {
+                            
                             NavigationLink(destination: CategoryDetailView(category: category, photos: filteredPhotos)) {
                                 ZStack(alignment: .bottomLeading) {
                                     Image(photo.categoryImage)
@@ -50,14 +48,14 @@ struct PhotoCategoryView: View {
 												x: 0,
 												y: 3)
                                 }
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 160)
-                                .background(Color(.secondarySystemBackground))
-                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .contentShape(Rectangle())
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                
+                                .categoryCardStyle()
                             }
+                            .contentShape(Rectangle())   // ensures full card is tappable
+                            .simultaneousGesture(
+                                TapGesture().onEnded {
+                                    HapticManager.soft()
+                                }
+                            )
                         }
                     }
                 }
@@ -71,25 +69,25 @@ struct PhotoCategoryView: View {
 #Preview {
     ContentView()
 }
-
-// Extension for cornerRadius on specific corners
-extension View {
-    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
-        clipShape( RoundedCorner(radius: radius, corners: corners) )
-    }
-}
-
-struct RoundedCorner: Shape {
-    var radius: CGFloat = .infinity
-    var corners: UIRectCorner = .allCorners
-    
-    func path(in rect: CGRect) -> Path {
-        let path = UIBezierPath(
-            roundedRect: rect,
-            byRoundingCorners: corners,
-            cornerRadii: CGSize(width: radius, height: radius)
-        )
-        return Path(path.cgPath)
-    }
-}
-
+//
+//// Extension for cornerRadius on specific corners
+//extension View {
+//    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
+//        clipShape( RoundedCorner(radius: radius, corners: corners) )
+//    }
+//}
+//
+//struct RoundedCorner: Shape {
+//    var radius: CGFloat = .infinity
+//    var corners: UIRectCorner = .allCorners
+//    
+//    func path(in rect: CGRect) -> Path {
+//        let path = UIBezierPath(
+//            roundedRect: rect,
+//            byRoundingCorners: corners,
+//            cornerRadii: CGSize(width: radius, height: radius)
+//        )
+//        return Path(path.cgPath)
+//    }
+//}
+//

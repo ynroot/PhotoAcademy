@@ -10,7 +10,7 @@ import SwiftUI
 
 struct CameraView: View {
 	
-	@StateObject private var viewModel = CameraViewModel()
+	@StateObject private var viewModel = CameraLoader()
 	
 	var body: some View {
 		NavigationStack {

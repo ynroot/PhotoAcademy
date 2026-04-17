@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct TipView: View {
-	@State private var tips: [TipModel] = []
+	@State private var tips: [Tip] = []
 	
 	var body: some View {
 		NavigationStack {
@@ -11,29 +11,20 @@ struct TipView: View {
 						TipDetailView(tip: tip)
 					} label: {
 						KeyPointItem(point: tip.title, index: index + 0)
+                            .onTapGesture {
+                                HapticManager.soft()
+                            }
 					}
 				}
 			}
 			.navigationTitle("Tips")
 			.onAppear {
-				loadTips()
+				tips = TipLoader.loadTips()
 			}
 		}
 	}
 	
-	private func loadTips() {
-		guard let url = Bundle.main.url(forResource: "tip_examples", withExtension: "json") else {
-			print("❌ tip_examples.json not found in bundle")
-			return
-		}
-		
-		do {
-			let data = try Data(contentsOf: url)
-			tips = try JSONDecoder().decode([TipModel].self, from: data)
-		} catch {
-			print("❌ Failed to decode tip_examples.json:", error)
-		}
-	}
+	
 }
 
 #Preview {

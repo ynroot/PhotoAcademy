@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct CameraListView: View {
-    @ObservedObject var viewModel: CameraViewModel
+    @ObservedObject var viewModel: CameraLoader
     
     private let columns = [
         GridItem(.flexible(), spacing: 16),
@@ -25,6 +25,12 @@ struct CameraListView: View {
                     } label: {
                         CameraTypeCard(cameraType: cameraType)
                     }
+                    .contentShape(Rectangle())   // makes the whole card tappable
+                    .simultaneousGesture(
+                        TapGesture().onEnded {
+                            HapticManager.soft()
+                        }
+                    )
                 }
             }
             .padding()
@@ -36,9 +42,6 @@ struct CameraTypeCard: View {
     let cameraType: CameraType
     
     var body: some View {
-		
-			
-			
 			ZStack(alignment: .bottomLeading) {
 				Image(cameraType.imageName)
 					.resizable()
@@ -57,19 +60,13 @@ struct CameraTypeCard: View {
 					   x: 0,
 					   y: 3)
 			}
-			.frame(maxWidth: .infinity)
-			.frame(height: 160)
-			.background(Color(.secondarySystemBackground))
-			.clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-			.contentShape(Rectangle())
-			.frame(maxWidth: .infinity, alignment: .center)
-	
+            .categoryCardStyle()//global card style 	
     }
 }
 
 #Preview {
 	NavigationStack {
-		let mockVM = CameraViewModel()
+		let mockVM = CameraLoader()
 		mockVM.cameraTypes = [
 			CameraType(
 				id: 7,

@@ -10,8 +10,8 @@ import Foundation
 internal import Combine
 
 @MainActor
-class PhotoViewModel: ObservableObject {
-    @Published var photos: [PhotoExample] = []
+class PhotoLoader: ObservableObject {
+    @Published var photos: [Photo] = []
 
     init() {
         loadPhotos()
@@ -25,8 +25,13 @@ class PhotoViewModel: ObservableObject {
 
         do {
             let data = try Data(contentsOf: url)
-            let decoded = try JSONDecoder().decode([PhotoExample].self, from: data)
+            let decoded = try JSONDecoder().decode([Photo].self, from: data)
             self.photos = decoded
+            
+            print("✅ Successfully loaded \(photos.count) category")
+            for (index, photo) in photos.enumerated() {
+                print("   • [\(index)] \(photo.category) (\(photo.title))")
+            }
         } catch {
             print("Error decoding JSON: \(error)")
         }

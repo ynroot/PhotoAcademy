@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct TipDetailView: View {
-	let tip: TipModel
+	let tip: Tip
 	@Environment(\.colorScheme) var colorScheme
     @Environment(\.modelContext) private var modelContext
     
@@ -18,10 +18,10 @@ struct TipDetailView: View {
 				HeroHeaderSection(tip: tip)
 				
 				// Key Points Card
-				KeyPointsCard(keyPoints: tip.key_points)
+				KeyPointsCard(keyPoints: tip.keyPoints)
 				
 				// Description Section
-				DescriptionTipSection(description: tip.description)
+				DescriptionTipSection(description: tip.descriptionText)
 				
 				// Quick Action Footer
 				QuickActionFooter()
@@ -47,6 +47,7 @@ struct TipDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    HapticManager.soft()
                     addTaskFromTip()
                 } label: {
                     Image(systemName: "plus.circle.fill")
@@ -68,6 +69,7 @@ struct TipDetailView: View {
     
     
     private func addTaskFromTip() {
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         let newTask = TaskModel(title: tip.title, iconName: "wand.and.sparkles")
         modelContext.insert(newTask)
         showToastMessage("Task added")
@@ -91,7 +93,7 @@ struct TipDetailView: View {
 
 // MARK: - Hero Header Section
 struct HeroHeaderSection: View {
-	let tip: TipModel
+	let tip: Tip
 	
 	var body: some View {
 		VStack(alignment: .leading, spacing: 16) {
@@ -308,16 +310,16 @@ struct ShareView: UIViewControllerRepresentable {
 #Preview {
 	NavigationStack {
 		TipDetailView(
-			tip: TipModel(
+			tip: Tip(
 				id: 1,
 				title: "Work with Your Composition",
-				key_points: [
+				keyPoints: [
 					"Avoid autopilot; put thought into every shot.",
 					"Don't cut off important parts of the subject.",
 					"Keep horizons level and eliminate distractions.",
 					"Experiment with alternative compositions if the first doesn't work."
 				],
-				description: "To take engaging photos, you need to be engaged with what you're doing. Don't just fly by on autopilot. Instead, put thought into your composition and try to make your photos as good as possible. That starts with knowing the basics of how to compose good photos. Don't cut off important parts of your subject with the edge of your frame. Keep your horizons level, and try to eliminate any distractions in your photo by adjusting your composition. See if your photo has a sense of balance and simplicity. If the photo doesn't look good on your first try, keep experimenting until you get it right."
+				descriptionText: "To take engaging photos, you need to be engaged with what you're doing. Don't just fly by on autopilot. Instead, put thought into your composition and try to make your photos as good as possible. That starts with knowing the basics of how to compose good photos. Don't cut off important parts of your subject with the edge of your frame. Keep your horizons level, and try to eliminate any distractions in your photo by adjusting your composition. See if your photo has a sense of balance and simplicity. If the photo doesn't look good on your first try, keep experimenting until you get it right."
 			)
 		)
 	}

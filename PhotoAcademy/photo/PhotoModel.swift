@@ -10,7 +10,7 @@ import Foundation
 import SwiftData
 
 
-struct PhotoExample: Identifiable, Codable {
+struct Photo: Identifiable, Codable {
     let id: UUID
     let title: String
     let imageName: String
