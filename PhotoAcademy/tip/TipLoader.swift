@@ -57,18 +57,3 @@ struct TipLoader {
         return []
     }
 }
-
-//MARK: simple version
-//private func loadTips() {
-//    guard let url = Bundle.main.url(forResource: "tip_examples", withExtension: "json") else {
-//        print("❌ tip_examples.json not found in bundle")
-//        return
-//    }
-//    
-//    do {
-//        let data = try Data(contentsOf: url)
-//        tips = try JSONDecoder().decode([Tip].self, from: data)
-//    } catch {
-//        print("❌ Failed to decode tip_examples.json:", error)
-//    }
-//}
